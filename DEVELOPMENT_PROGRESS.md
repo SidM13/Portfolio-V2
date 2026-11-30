@@ -6,7 +6,7 @@
 | 2 | Content decisions, information architecture, visual design and homepage build, local preview testing | ✅ Complete (2026-11-30) |
 | 3 | Full professional and academic content integration: career timeline, education, continuing education, research interests, publication library, certifications, skills | ✅ Complete (2026-11-30) |
 | 4 | Innovation & Projects: flagship FixLoop, filterable and searchable project index, 9 project detail pages with galleries and prev/next navigation, URL validation | ✅ Complete (2026-11-30) |
-| 5 | Production readiness: content and logo audit, contact, resume downloads, SEO, performance, accessibility, testing, 404, CI/CD, documentation; then deployment | ✅ Ready (2026-11-30) · ⏸ **Deployment awaiting explicit approval** |
+| 5 | Production readiness: content and logo audit, contact, resume downloads, SEO, performance, accessibility, testing, 404, CI/CD, documentation; then deployment | ✅ **Deployed 2026-11-30** with explicit approval: https://sidm13.github.io/Portfolio-V2/ |
 
 ---
 
@@ -216,3 +216,21 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 - Re-run Lighthouse on the live URL.
 - Submit the sitemap in Search Console.
 - Resolve the 🔴 CONTENT_REVIEW items.
+
+## Deployment ✅ (2026-11-30, approved by Siddharth)
+- **Repository:** https://github.com/SidM13/Portfolio-V2 (public). The initial commit is `bd47a8b`.
+- **Hosting:** GitHub Pages, with GitHub Actions as the source. The first workflow run passed: build (`npm run check`) and deploy.
+- **Live:** https://sidm13.github.io/Portfolio-V2/
+- **Decisions at deploy:**
+  - Publish the redacted resume and CV PDFs.
+  - Keep `CONTENT_REVIEW.md` and `docs/` local (git-ignored), not public.
+- **Live verification:**
+  - Every page, PDF, font and asset returns 200.
+  - Unknown paths return the branded 404, and path-style project links redirect to their hash routes.
+  - Private and review files are not reachable.
+  - axe: 0 violations on 7 scans. All functional suites pass on production.
+- **Lighthouse (live):**
+  - Home: mobile 95–96, desktop 100.
+  - FixLoop: mobile 95, desktop 100.
+  - Accessibility, best practices and SEO: 100.
+- **Version 1 unchanged:** https://sidm13.github.io/ still returns 200 with the original title, and `SidM13/SidM13.github.io` HEAD is still `0bce34b`.
