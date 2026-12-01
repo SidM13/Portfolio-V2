@@ -31,11 +31,17 @@ jobs:
       - name: Collect static output
         run: |
           set -e
-          OUT=$(dirname "$(find dist -name index.html -not -path '*/server/*' | head -1)")
-          echo "Static output: $OUT"
-          ls -la "$OUT"
+          OUT=dist/client
+          echo "HTML files produced:"; find dist -name '*.html' -not -path '*/server/*' | sed 's/^/  /'
+          # Prerendered home page may be written as index.html, Portfolio-V2/index.html or Portfolio-V2.html
+          for f in "$OUT/Portfolio-V2/index.html" "$OUT/Portfolio-V2.html" "$OUT/.html"; do
+            if [ ! -f "$OUT/index.html" ] && [ -f "$f" ]; then cp "$f" "$OUT/index.html"; echo "Using $f"; fi
+          done
+          if [ ! -f "$OUT/index.html" ] && [ -f "$OUT/_shell.html" ]; then cp "$OUT/_shell.html" "$OUT/index.html"; echo "Using SPA shell"; fi
+          test -f "$OUT/index.html"
           if [ -f "$OUT/_shell.html" ]; then cp "$OUT/_shell.html" "$OUT/404.html"; else cp "$OUT/index.html" "$OUT/404.html"; fi
           touch "$OUT/.nojekyll"
+          grep -o '/Portfolio-V2/assets/[^"]*' "$OUT/index.html" | head -3
           echo "OUT=$OUT" >> "$GITHUB_ENV"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
