@@ -1,15 +1,19 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import { fileURLToPath, URL } from "node:url";
+// GitHub Pages build of the Lovable "Siddharth Growth Story" site (Version 2).
+// Served at https://sidm13.github.io/Portfolio-V2/ as static files:
+//   - nitro: false  -> no Cloudflare server bundle, client files only
+//   - prerender "/" -> real HTML for the home page (good for SEO and first paint)
+//   - spa shell     -> fallback page copied to 404.html by the deploy workflow
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Target: https://sidm13.github.io/Portfolio-V2/  (project-site sub-path)
+const BASE_PATH = "/Portfolio-V2/";
+
 export default defineConfig({
-  base: "/Portfolio-V2/",
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  nitro: false,
+  vite: { base: BASE_PATH },
+  tanstackStart: {
+    server: { entry: "server" },
+    spa: { enabled: true },
+    prerender: { enabled: true, crawlLinks: false, failOnError: true },
+    pages: [{ path: "/" }],
   },
-  build: { outDir: "dist", sourcemap: false },
-  // `private/` lives outside `src/` and `public/`, so it is never bundled or copied.
 });

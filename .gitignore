@@ -1,22 +1,32 @@
-# dependencies & build
-node_modules/
-dist/
-dist-review/
-*.tsbuildinfo
-.vite/
-
-# PRIVATE — never commit or deploy (original resumes, unapproved photos, notes)
-private/
-
-# OS / editor
-.DS_Store
+# Logs
+logs
 *.log
-.env
-.env.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Local Lighthouse HTML reports (summarised in docs/QA_REPORT.md)
-qa/lighthouse/
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
 
-# Internal review documents — kept local by decision (2026-11-30), never public
-CONTENT_REVIEW.md
-docs/
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

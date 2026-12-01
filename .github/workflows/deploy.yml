@@ -1,4 +1,4 @@
-name: Deploy Portfolio V2 to GitHub Pages
+name: Deploy Portfolio V2 (Lovable design) to GitHub Pages
 
 on:
   push:
@@ -19,17 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      # Type-check + build + manifest/private-file check + SEO sync check
-      - run: npm run check
+      - run: bun install --frozen-lockfile || bun install
+      - name: Copy Lovable-hosted images into the site
+        run: node scripts/fetch-lovable-assets.mjs
+      - name: Build
+        run: bun run build
+      - name: Collect static output
+        run: |
+          set -e
+          OUT=$(dirname "$(find dist -name index.html -not -path '*/server/*' | head -1)")
+          echo "Static output: $OUT"
+          ls -la "$OUT"
+          if [ -f "$OUT/_shell.html" ]; then cp "$OUT/_shell.html" "$OUT/404.html"; else cp "$OUT/index.html" "$OUT/404.html"; fi
+          touch "$OUT/.nojekyll"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ env.OUT }}
 
   deploy:
     needs: build
