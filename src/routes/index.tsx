@@ -123,6 +123,13 @@ function Index() {
     [...NAV, ...NAV_MORE].forEach(item => { const el = document.getElementById(item.id); if (el) observer.observe(el); });
     return () => observer.disconnect();
   }, []);
+  // GitHub Pages: honour #section links on first load (e.g. /Portfolio-V2/#projects).
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const handleKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); document.getElementById("menu-toggle")?.focus(); } };
